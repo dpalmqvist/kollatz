@@ -315,6 +315,12 @@ K19CoefficientBridge (regex \b901\b träffar inte inuti identifierare) – rätt
 - `parity_stats.py`, `analyse_parity.py` – spår 18 (2026-10-09): paritets-/gapstatistik för alla n < 2^32 på GPU (MLX,
   2^24 per chunk, ~50 s/chunk, ~3.5 h; int32-scatter!), tre regimer (fönster t < 32, startvärde ≥ 2^24, litet). Lokala
   gapfördelningar är geometriska enligt Terras – avvikelser är urvals-/sluteffekter; spår 18:s innehåll är globalt.
+- `defect_recursion.py`, `defect5.py` – spår 1 (2026-10-09): defekten D = R(F_k c) − F_{k−1}(R c) = min(A+B) − min A − min B ≥ 0
+  (lemma: lyften av 4i+2 och aux är lyften på nivå k−1; exakt t.o.m. k = 17). Identitet för egenvektorn:
+  s(ρ^(1) − ρ^(2)) = mean D/mean Rc; ρ^(j) ≤ ρ_k för alla j ⇒ min c/mean c ≤ ρ_k^(k−1). Exakt rekursion
+  u_k/u_{k−1} = (1+e_k)/(1+n_k) (u = 1−ρ, n = normerad defekt, e = (ρ_{k−1} − ρ^(2)_k)/u_{k−1}) ⇒ ρ_k → 1 ⇔
+  Σ log((1+n)/(1+e)) = ∞. n − e = 0.099 (k=12) → 0.085 (k=17), 5x+1 samma form; slumpfas ger samma D (kvot → 1).
+  `python defect_recursion.py [KMIN] [KMAX]` (6 17: ~2 min), `python defect5.py [4] [11]` (30 s).
 - `.venv/` – Python 3.14, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1, mlx 0.32.3, matplotlib 3.11.2 (Apple M5, 24 GB)
 
 ## Referensvärden (regressionstest – ska reproduceras)
@@ -549,7 +555,8 @@ Kvar: 7c (kräver stor maskin eller samarbete), 9 (teori).
    (2026-10-09, `boundary_layer.py`); defekten R(F_k(c)) − F_{k−1}(R c) mätt (`defect.py`): medelvärdet är en exakt
    identitet i ρ_k, ρ′_k, strukturen är oberoende argmin + grov residy; `meanfield.py` visar att slumpade fina
    justeringar ger samma λ_k (−2e-3) och q_k ⇒ frågan kan ställas i den slumpade K–L-modellen (nästa:
-   populationsdynamik/RDE för k ≫ 22); (ii) avgör om β∞ > 0 (r∞ < 1) – då är ρ_k → 1 geometriskt och
+   populationsdynamik/RDE för k ≫ 22); exakt rekursion (`defect_recursion.py`): ρ_k → 1 ⇔ Σ log((1+n_k)/(1+e_k)) = ∞;
+   kvar: konvergerar de u-normerade toppsiffer-profilerna i fördelning (⇒ n∞ > 0)?; (ii) avgör om β∞ > 0 (r∞ < 1) – då är ρ_k → 1 geometriskt och
    γ∞ = 1; (iii) formulera transferoperatorn vid λ = 2 på L¹(X, Haar) och undersök om den har en positiv
    egenfunktion (obegränsad). Uppdatera ρ-tabellen och profilerna när nya k tillkommer (`python rho.py`, `holder.py`).
 

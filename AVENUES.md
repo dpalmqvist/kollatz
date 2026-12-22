@@ -324,6 +324,41 @@ linear in k over k = 12 … 21 (slope 0.0018 per level, max residual 0.003, zero
 deceleration that the saturating weight spread predicts (the magnitude-weighted naive q's increments shrink with ratio
 0.91, limit 0.909 against 0.891 now), so this remains a mechanism-based expectation, not a measurement.
 
+**The defect as an exact recursion (2026-10-09, `defect_recursion.py`, `defect5.py`; independent parallel derivation of
+the identity above).** Here e_k is normalised by 1 − ρ_{k−1}, not left raw as in the table above, and s = g(λ_k). *Lemma.* For a level-(k−1) row r with lifts
+i_t = r + t·N/3, the sets {4i_t + 2} and {aux_k(i_t)} are the three lifts of 4r + 2 and of aux_{k−1}(r). So with
+A_t = λ^-2 c[4i_t+2] and B_t = w·cbar[aux(i_t)]:
+  R(F_k c)_r = min_t(A_t + B_t),  F_{k−1}(R c)_r = min A + min B,  D_r = min(A+B) − min A − min B ≥ 0.
+The lemma is checked to 0 error for k ≤ 17. D vanishes on rows m ≡ 5 (mod 9) and on rows where the argmins of A and B
+meet. The pairing of lifts is a fixed phase per row. *Identity.* For the eigenvector F_k c = r c, with
+ρ^(j) := mean R^j c / mean R^(j−1) c and s = (λ^(α−1) + λ^(α−2))/3:
+  s(ρ^(1) − ρ^(2)) = δ := mean D / mean Rc ≥ 0   (verified to 1e-12),
+and more generally ρ^(j) ≤ ρ^(1) = ρ_k for every j, because R^j F_k ≥ F_{k−j} R^j. *Corollary (rigorous):*
+min c/mean c = Π_j ρ^(j) ≤ ρ_k^(k−1). So ρ_k → 1 already follows if log(mean c_k/min c_k) = o(k). That bound is
+weak in practice, because the deep levels lose much more than the top one. *Exact recursion:* with u_k = 1 − ρ_k,
+n_k = δ_k/(s u_k) (normalised defect) and e_k = (ρ_{k−1} − ρ^(2)_k)/u_{k−1} (R c_k is slightly rougher at its top than
+c_{k−1}):
+  **u_k/u_{k−1} = (1 + e_k)/(1 + n_k)**,  so  ρ_k → 1  ⇔  Σ_k log((1 + n_k)/(1 + e_k)) = ∞.
+λ_k → 2 does not need n − e bounded away from 0. A decay as slow as C/k is enough; failure needs n_k − e_k summable.
+The misalignment defect is the *engine* of the growth of ρ_k: if A and B were aligned (D = 0), ρ_k = ρ^(2)_k ≈ ρ_{k−1}.
+
+| k | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|
+| n_k | 0.174 | 0.159 | 0.150 | 0.142 | 0.135 | 0.129 | 0.124 | 0.119 | 0.115 |
+| e_k | 0.073 | 0.059 | 0.049 | 0.043 | 0.044 | 0.037 | 0.033 | 0.032 | 0.030 |
+| n_k − e_k | 0.102 | 0.099 | 0.100 | 0.099 | 0.091 | 0.092 | 0.091 | 0.088 | 0.085 |
+| D(random phase)/D(actual) | 0.89 | 0.97 | 0.96 | 0.97 | 0.97 | 0.98 | 0.98 | 0.99 | 0.99 |
+
+The recursion reproduces every observed ratio u_k/u_{k−1} to four decimals. n − e falls slowly: per-step factor ≈ 0.97
+over k = 12 … 17 (summable), or a power ≈ k^−0.44 (not summable). Six points cannot separate these, the same
+undecidability as before but now in a variable with a meaning. 5x+1 (`defect5.py`, k ≤ 11): n − e = 0.317, 0.217,
+0.176, 0.140, 0.132, 0.120, 0.110, the same shape. **New structural fact:** replacing each row's phase by a random one
+changes the mean defect by only 1–2 % at k ≥ 14, and the ratio tends to 1. Asymptotically the pairing looks like
+random phase, so n_k becomes a functional of the *distributions* of the top-digit profiles of A and B alone.
+**Next step:** test whether those profiles, normalised by u_k, converge in distribution as k grows (R c_k ≈ c_{k−1}
+with error ∝ u_k suggests they do). If they do, n∞ > 0 under random phase. Then e_k needs the same treatment, and
+ρ_k → 1 reduces to n∞ > e∞, or to n − e decaying no faster than 1/k.
+
 **How to pick up.**
 1. Measure convergence of the mass distribution μ_k(class) = c_m / Σc on 3-adic balls across k (total variation
    between level-j marginals of consecutive k). If it converges, a limit measure exists.
