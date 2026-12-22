@@ -45,41 +45,62 @@ Consequences for this document:
 
 New avenues 23–25 below follow from this.
 
-## Status board
+## Status board (pruned 2026-12-22)
 
-| # | Avenue | Kind of payoff | Status (2026-10-08) |
+Five avenues are active; everything else is either done (results recorded in its section) or parked with a reason.
+The detailed sections below are kept unchanged as the record and keep their numbers, so references such as §28
+stay valid. A parked section carries a one-line status under its heading. Full review:
+[Collatz project: critical review and outlook](https://claude.ai/artifact/Himru5BWdKCtv14xsFuAHr) (2026-12-22).
+
+### Active
+
+| # | Avenue | Expected outcome | Next step |
 |---|---|---|---|
-| 1 | Prove λ_k → 2 (exponent 1 − ε) via the limit object | theorem about the method | theory started 2026-10-09: boundary layer reduced to 1 − ρ_k (`boundary_layer.py`); defect D_k measured, exact identity δ_k = g(ρ_k − ρ′_k), argmins independent (`defect.py`); λ_k and q_k are mean-field: random fine alignments change λ_14 by −2e-3 and q_k not at all (`meanfield.py`) |
-| 2 | Stronger inequality systems at small k | could change the slope of the whole program | started 2026-10-08, see below |
-| 3 | The 3x+d family | publishable computations, sanity checks | not started |
-| 4 | Cycle block search with residue dismissal | bits of verification range | designed, not started |
-| 5 | Formalise k = 20, 21 in Lean | record becomes formal | needs 30 / 90 GiB machine or a collaborator |
-| 6 | Wirsching's positive-density program | numerical test of an open conjecture | not started |
-| 7 | Divergent orbits | new theorem, no known tool | not started, no concrete idea |
-| 8 | 5x+1 as a calibration case for avenue 1 | second instance of the same question | k ≤ 14 done; REFRAMED 2026-10-09: the K–L ceiling for 5x+1 is the branching exponent 0.650919, so it is not a known-answer case (§8) |
-| 9 | Dual certificates: λ_k is optimal at level k | exact λ_k, confirms K–L's optimality belief | DONE for k = 2 … 22 (2026-10-08/09): `certify_fast.py --upper`, `kl_split.py certify --upper`, brackets in RESULTS.md |
-| 10 | Explicit constants in the predecessor bound | tables comparable with real counts | proposed 2026-10-08 |
-| 11 | 3x+d cycle census at scale | tests Belaga–Mignotte conjectures | proposed 2026-10-08 |
-| 12 | Terras's coefficient stopping time conjecture | compute upgrade | largely pre-empted: Rozier–Terracol 2026 reach 2.8·10^19 (lit. search 2026-10-08) |
-| 13 | m-cycle bounds with the 2^71 verified range | publishable increment on Hercher's m ≤ 91 | DONE 2026-10-10 (`mcycles.py`, `notes/mcycles_2_71.md`): negative. X0 = 2^71 still gives exactly m ≤ 91; m = 92 needs X0 ≥ 2^73.87. Hercher and SdW reproduced, with two misprints found. The unrefereed m ≥ 102 claim rests on a new argument, not on the range; the unrefereed m ≥ 102 Lean repository AUDITED: formally valid given 2^71 + Rhin (leanchecker + nanoda; `notes/mcycles_102_audit.md`); EXTENDED to m ≤ 104 (≥ 105 local minima) in Lean, conditional on 2^71 + Rhin, and replayed by nanoda (`notes/mcycles_extension.md`) |
-| 14 | Matrix interpretations for the rewriting system | a success would be a proof; odds very low | proposed 2026-10-08 |
-| 15 | Applegate–Lagarias extremal trees to depth 45–50 | direct test of Conjectures C / C′ | DONE 2026-10-10 (`extremal_trees.py`, `notes/extremal_trees.md`): exact N^−(k) to k = 59, N^+(k) to 55; Thm 1.1 → (1.317329)^k … (1.346858)^k; residue-class certificate gives UNIFORM 0.2822·(1.3333119)^k ≤ N*_k(a) ≤ 3.556·(1.3333567)^k (independently re-checked at r = 13) |
-| 16 | Spectrum, gap and traces of the K–L transfer matrix | mixing rate vs k; cycle footprints | first results 2026-10-08 (`spectrum.py`, k ≤ 15): gap does NOT close, see §16 |
-| 17 | Three-statement decomposition: Conjecture A + density-1 boundedness + no cycles ⇒ Collatz | a full proof from three density/Diophantine statements | started 2026-10-09: minimal spread at fixed λ is bounded in k (`spread_iter.py`), t*_∞(λ) ~ (2 − λ)^{−2}; lifted base case (`base_lift.py`) removes most of the spread penalty: certified π_a(x) ≥ 0.865 (x/a)^{0.799} for x ≥ 64a; Conjecture A ⇐ λ_k → 2 + uniform base constant |
-| 18 | No divergence as an arithmetic property of the 2-adic parity map (Q(ℤ) ⊆ ℚ) | settles divergence for integers | first data run 2026-10-09 (`parity_stats.py`, n < 2^32, in progress); by Terras the local gap statistics carry no information, see §18 |
-| 19 | All cycles by equidistribution of numerators mod 2^n − 3^k | settles cycles for all m | first step done 2026-10-09 (`cycle_numerators.py`, n ≤ 32): equidistributed at random level exactly where m ≪ 2^n (the cycle regime); intrinsic bias for m ≈ 2^n |
-| 20 | Adelic ℤ₂ × ℤ₃ picture and a Furstenberg-type rigidity theorem | explains the difficulty and would kill divergent orbits | proposed 2026-10-09 |
-| 21 | Map the no-go theorems; termination with residue-labelled K–L orderings | delimits where a proof can live; one mechanical route | (i) done 2026-10-09: `notes/no_go_theorems.md` (Theorems 1–3 from Terras: no residue-class, bounded-lookahead or residue-monotone potential, violations of positive density); (ii) not started |
-| 22 | Structure theorems for L^NT_k: attainment, tightness, uniqueness, strict increase | first theorems of the project; settles K–L 2003's open problem and A–L 1995 Conj. 4.1 | PROVED and machine-checked 2026-10-10 (`notes/strict_monotonicity.md`, `monotone_check.py`, `lean_formal/KLMonotone/`, standard axioms only); quantitative version = avenue 1 |
-| 23 | Mazur's seed averaging vs the K–L minimum: an LP for a chosen seed class | effective Conjecture A | proposed 2026-10-10 |
-| 24 | Effective constants for Conjecture A (verification range 2^71 as input) | explicit c_a | proposed 2026-10-10 |
-| 25 | Density one of P(1), the single remaining statement (Mazur Cor. 1.2) | Collatz | proposed 2026-10-10; DOWNGRADED the same day: averaging methods would need error o(1/a) at scale a (§29) |
-| 26 | Generalise the two-rise bound (r-rise, LP over shapes) for formal m-cycle records | conditional formal m-cycle record | proposed 2026-10-10 |
-| 27 | Primitive-necklace heuristic with local factors for cycle counts (test on 3x+d) | falsifiable cycle model | proposed 2026-10-10 |
-| 28 | Depth K–L system: prove ρ_r → 1 (faster-mixing model of avenue 1) ⇒ Conjectures B, C′ | theorem; testbed for avenue 1 | certified bounds to r = 19; 2026-10-10: Perron vectors = marginals of one 3-adic stationary measure (p = 1/4; K–L = Tao's p = 1/2), rate 0.65 = √(3/7) explained, C′ reduced to continuity of its density (`syracuse_measure.py`) |
-| 29 | The 0.05-bit wall: a no-go theorem for counting methods | delimits where a proof can live; makes §25's odds explicit | proposed 2026-10-10 |
-| 30 | Explicit upper bound on the density of non-convergent integers (Tao made explicit + the 2^71 range) | explicit theorem; with Mazur, a counterexample's component has density in (0, ε) | proposed 2026-10-10; first data: the worst Fourier coefficient of Tao's measure is not exponentially small for n ≤ 17 (`syracuse_fourier.py`) |
-| — | Scaling k further | +0.005 in γ per step | k = 22 certified 2026-10-08 (γ = 0.9251) plus upper certificate; k = 23 needs ~192 GB |
+| 28 | Limit Function Conjecture via the stationary measure ν_{1/4} (⇒ A–L Conjectures B, C′) | absolute continuity of ν_{1/4}: plausible, weeks; full continuity harder | sharper Fourier majorant, or the discrete R-mass step of the conditional-collision route |
+| 30 | Explicit upper bound ε on the density of non-convergent integers (Tao made explicit + 2^71) | first explicit ε; size unknown, likely modest | Fourier data of ν_{1/2} to n = 50–100 via the 2-power recursion (step 2); decides whether ε is worth a paper. Literature check first |
+| 29 | The 0.05-bit wall: no-go theorem for counting methods | Theorem 4 of `notes/no_go_theorems.md`; days | write it rigorously; frames the paper and the contact with Lagarias |
+| 24 | Effective constants for Conjecture A (explicit c_a) | technical, moderate value; also an effective form of Mazur's Cor. 1.2 | read Mazur's constant chain; §23's seed-class idea is the candidate tool |
+| 1 | λ_k → 2 (uniform exponent 1 − ε) | low odds; numerics in k no longer decide it (§1, defect recursion) | testbed only: transfer what §28 proves for p = 1/4 |
+
+Before any of these: publish `paper/monotone.md` and `paper/preimage.md`, reposition `paper/draft.md`
+(`paper/repositioning_proposal.md`), contact J. C. Lagarias.
+
+### Done (results in the section)
+
+| # | Avenue | Result |
+|---|---|---|
+| 22 | Structure theorems for L^NT_k | PROVED, Lean (standard axioms): λ_k attained, tight, unique, strictly increasing |
+| 15 | A–L extremal trees | exact to depth 59/55; uniform 0.2822·1.3333119^k ≤ N*_k(a) ≤ 3.556·1.3333567^k; Lean r = 14 |
+| 9 | Dual certificates | two-sided brackets for k = 2 … 22 |
+| 10, 17 | Explicit constants; three-statement decomposition | π_a(x) ≥ 0.7146·(x/a)^0.848 for x ≥ 2^6.25 a (certified); 17(A) settled by Mazur, decomposition collapses to "P(1) has upper density 1" |
+| 5 | Formalise k = 20 | `CollatzPredecessor0914` built and audited; k = 21 parked (below) |
+| 13 | m-cycle bounds at 2^71 | negative for the range (still m ≤ 91); m ≥ 102 repository audited; extended to m ≤ 104 in Lean |
+| 16 | Spectrum of the K–L transfer matrix | |λ₂| ≈ 0.865, gap does not close; λ_k → 2 is a question about the min, not the spectrum |
+| 8 | 5x+1 calibration | reframed: the K–L ceiling is the branching exponent 0.650919, not a known-answer case |
+| 21(i) | No-go theorems from Terras | `notes/no_go_theorems.md`, Theorems 1–3 |
+
+### Parked
+
+| # | Avenue | Reason |
+|---|---|---|
+| 2 | Stronger inequality systems at small k | the structure theorem (§22) shows c·λ_k^y solves I_k exactly, so I_k gives no better exponent; L^EL equal for k ≤ 5 |
+| 3 | The 3x+d family (K–L LP) | LP isomorphic to d = 1 for every d; the cycle side lives in 11 and 27 |
+| 4 | Cycle block search with residue dismissal | the frontier moves with the verification range (§13), not with ~1-bit refinements; service, not theorem |
+| 5 (k = 21) | Formalise k = 21 | needs a ≥ 90 GiB machine; fixed-a exponents are superseded by Mazur |
+| 6 | Wirsching's positive-density program | goal reached by Mazur's theorem |
+| 7 | Divergent orbits | no concrete idea |
+| 11 | 3x+d cycle census at scale | tool exists (`cycles_by_length.py`); publishable data but off the main line |
+| 12 | Terras's coefficient stopping time conjecture | pre-empted by Rozier–Terracol 2026 (2.8·10^19) |
+| 14 | Matrix interpretations for the rewriting system | odds very low; SAT methods prove only weakenings |
+| 18 | No divergence via the 2-adic parity map | by Terras the local statistics carry no information; no foothold |
+| 19 | Cycles by equidistribution of numerators | §29: even square-root cancellation leaves an error ≈ 2^{0.47n} where < 1 is needed |
+| 20 | Adelic picture and rigidity | no foothold |
+| 21(ii) | Termination with residue-labelled K–L orderings | not started; low odds |
+| 23 | Mazur's seed averaging vs the K–L minimum | folded into 24 as its candidate tool |
+| 25 | Density one of P(1) | §29: averaging methods would need error o(1/a) at scale a |
+| 26 | Formal m-cycle bounds beyond the two-rise bound | incremental records only (m = 105 ≈ 45 GB, 2 h Lean); resume if the cycle track is revived |
+| 27 | Primitive-necklace heuristic for cycle counts | a model, not a theorem; resume with 11 if the cycle track is revived |
+| — | Scaling k beyond 22 | +0.005 in γ per level for 3× memory; k = 23 needs ~192 GB |
 
 ## 1. Prove that the Krasikov–Lagarias exponent tends to 1
 
@@ -376,6 +397,8 @@ with error ∝ u_k suggests they do). If they do, n∞ > 0 under random phase. T
 
 ## 2. Stronger inequality systems at small k
 
+**Status (2026-12-22): parked.** The structure theorem (§22) shows I_k gives no better exponent than L^NT_k. See the status board.
+
 **Question.** Krasikov–Lagarias believe L^NT_k extracts everything from their inequalities I_k. But I_k is one
 choice of what to count. Is there a different finite system, valid by the same kind of argument, with a larger λ at
 equal k? If yes, the slope of the whole program changes; if no, that is worth knowing too.
@@ -408,6 +431,8 @@ classes, so the LP weights c_m are not predictive of individual tree sizes, only
 
 ## 3. The 3x+d family
 
+**Status (2026-12-22): parked.** The LP is isomorphic to d = 1 for every d; cycle questions live in §11 and §27. See the status board.
+
 **Question.** For T_d(n) = n/2 or (3n+d)/2 with gcd(d, 6) = 1, cycles exist (several for d = 5, 7, …) and are
 conjectured finite in number for each d. Do the predecessor exponents λ_k(d) and the cycle bounds behave like d = 1?
 
@@ -433,6 +458,8 @@ question which (n, k) pairs admit cycles for which d.
 
 ## 4. Cycle block search with residue dismissal
 
+**Status (2026-12-22): parked.** The frontier moves with the verification range (§13), not with small refinements. See the status board.
+
 **Question.** Hercher (2023) excludes the first admissible cycle length with verification to 3·2^69 by a five-week
 case analysis. Can a block search with our exact linear forms, the height and dip bounds and his residue
 dismissal gain two to three bits, bringing the next pair within reach of a continued verification campaign?
@@ -450,6 +477,8 @@ verified range is 2^71. Each bit halves the remaining verification work.
 
 ## 5. Formalise k = 20 and 21
 
+**Status (2026-12-22):** k = 20 done (`CollatzPredecessor0914`); k = 21 parked (needs a ≥ 90 GiB machine).
+
 Our vectors are in Mazur's format (`export_mazur.py`), the potentials are generated (`potential.py`, k = 20 done,
 max 38; k = 21 needs ~14 GB RAM to generate) and the loop checker (`LoopCheck.lean`) is proved. Memory for the
 native_decide checks: ~30 GiB (k = 20), ~90 GiB (k = 21). Either rent a machine or send the vectors and
@@ -458,12 +487,16 @@ target λ = 2^(p/q) before export.
 
 ## 6. Wirsching's positive-density program
 
+**Status (2026-12-22): parked.** The goal (positive predecessor density) is reached by Mazur's theorem. See the status board.
+
 Wirsching (2003) gave five conjectures whose conjunction implies positive predecessor density for every target.
 Tavares (arXiv:2608.27617, Aug 2026, unrefereed) claims two of them. The remaining ones concern asymptotics of
 path-counting generators that our GPU code could test numerically to high precision. A careful numerical check of
 an open conjecture in an unrefereed preprint is useful even if it proves nothing.
 
 ## 7. Divergent orbits
+
+**Status (2026-12-22): parked.** No concrete idea. See the status board.
 
 Nothing known excludes a single divergent orbit; Tao leaves them as a logarithmic-density-zero set. The only solid
 structural fact: a divergent orbit must have odd-step density exactly log 2 / log 3, so its parity sequence is
@@ -581,6 +614,8 @@ into the constant while the exponent improves.
 
 ## 11. 3x+d cycle census at scale
 
+**Status (2026-12-22): parked.** Tool exists (`cycles_by_length.py`); off the main line. See the status board.
+
 **Question.** Lagarias, "The set of rational cycles for the 3x+1 problem", Acta Arith. 56 (1990) 33–53, relates
 primitive cycles of 3x+d to rational cycles and conjectures every d ≡ ±1 (mod 6) has one. Belaga–Mignotte,
 Experimental Math. 7 (1998) 145–151, bound the number of cycles with ≤ k odd elements by d·k^c; their Strasbourg
@@ -601,6 +636,8 @@ Eliahou bounds are attained. Days to a week.
 reproduce this list).
 
 ## 12. Terras's coefficient stopping time conjecture (1976)
+
+**Status (2026-12-22): parked.** Pre-empted by Rozier–Terracol 2026. See the status board.
 
 **Question.** Terras, Acta Arith. 30 (1976) 241–252, conjectured that the coefficient stopping time κ(n) equals
 the stopping time σ(n) for every n ≥ 2 (implies no nontrivial cycles) and proved it for κ(n) ≤ 2593; Garner, Proc.
@@ -717,6 +754,8 @@ Correction to `notes/mcycles_2_71.md` §6: log δ = 0.4605607, so SdW's constant
   100× slower; E1 = 32 fixes it.
 
 ## 14. Matrix interpretations for the rewriting system
+
+**Status (2026-12-22): parked.** Odds very low. See the status board.
 
 **Question.** Yolcu, Aaronson, Heule, "An automated approach to the Collatz conjecture", CADE-28, LNCS 12699 (2021);
 J. Automated Reasoning 67, art. 15 (2023); arXiv:2105.14697. An 11-rule string rewriting system T is terminating iff
@@ -1045,6 +1084,8 @@ bounds at k = 12–14 for the explicit table.
 
 ## 18. No divergence as an arithmetic property of the 2-adic parity map
 
+**Status (2026-12-22): parked.** Local statistics carry no information (Terras); no foothold. See the status board.
+
 **Claim.** Let Q: ℤ₂ → ℤ₂ be the parity-vector map (Bernstein–Lagarias conjugacy of T with the shift). Q(n)'s
 digits are the parities along the orbit of n, and the inverse is the explicit 2-adically convergent series
 Φ(s) = −Σ_{i≥0} 2^{a_i} 3^{−(i+1)}, a_i = position of the i-th odd step. An integer n has a divergent orbit iff Q(n)
@@ -1078,6 +1119,8 @@ often a segment is counted through merging) and end effects of the descent to 1.
 (the series Φ and eventual periodicity), not local; the run is kept for the excursion records.
 
 ## 19. All cycles by equidistribution of numerators modulo 2^n − 3^k
+
+**Status (2026-12-22): parked.** The 0.05-bit wall (§29) applies: square-root cancellation is not enough. See the status board.
 
 **Claim.** A cycle of length n with k odd steps corresponds to a parity vector v with k ones whose numerator
 N(v) = Σ_j 3^{k−1−j} 2^{a_j} must be divisible by 2^n − 3^k (then x = N(v)/(2^n − 3^k) is the cycle element).
@@ -1196,6 +1239,8 @@ exponential sum bound.
 
 ## 20. The adelic picture: ℤ₂ × ℤ₃ and a Furstenberg-type rigidity theorem
 
+**Status (2026-12-22): parked.** No foothold. See the status board.
+
 **Claim.** The forward dynamics is a 2-adic object (parity, Q on ℤ₂), the backward branching a 3-adic one (the
 residue classes mod 3^k of Krasikov–Lagarias, our limit measure on ℤ₃), and the integers are the diagonal
 ℤ ⊂ ℤ₂ × ℤ₃. The orbit closure of a hypothetical divergent orbit is a closed subset of ℤ₂ × ℤ₃ carrying both a
@@ -1218,6 +1263,8 @@ closure can be shown to satisfy. Compute weeks; mathematics a year.
 **Payoff.** Would kill divergent orbits and explain the difficulty at once.
 
 ## 21. Map the no-go theorems, then try the one mechanical route not excluded
+
+**Status (2026-12-22):** (i) done (`notes/no_go_theorems.md`); (ii) parked, low odds.
 
 **Claim.** Terras's theorem (all parity vectors of length L occur, as n mod 2^L) implies that no potential
 V(n mod M) can decrease along every orbit, and the same argument excludes bounded lookahead (V depending on n mod M
@@ -1287,6 +1334,8 @@ spectral gap of §16 does not close (|λ₂| ≈ 0.865), which is the input such
 
 ## 23. Mazur's seed averaging versus the K–L minimum (proposed 2026-10-10)
 
+**Status (2026-12-22): parked.** Folded into §24 as its candidate tool. See the status board.
+
 **Observation.** The entire finite-k loss of the K–L program is the minimum over the three lifts (1 − ρ_k).
 Mazur's positivity step does the opposite: it averages a backward mark over unit residues, *chooses* a residue class
 with mark ≥ 255/256, and only then picks a seed in that class (`notes/m2_audit.md` §7).
@@ -1313,6 +1362,8 @@ Compare with the empirical d_a·a ≥ 0.67 (`pred_density.py`, a < 3^8, n < 2^32
 
 ## 25. Density one of P(1) (proposed 2026-10-10)
 
+**Status (2026-12-22): parked.** The 0.05-bit wall (§29): averaging would need error o(1/a). See the status board.
+
 By Mazur's Cor. 1.2 (formal), Collatz ⇔ upper density of P(1) = 1. Known nearby results:
 - Tao (log density): almost all orbits fall below any f(n) → ∞.
 - Mazur's base paper: positive density of n reaching 1 within 10.46 ln n steps.
@@ -1331,6 +1382,8 @@ averaging argument would need error o(1/a), i.e. it would have to decide individ
 if an ingredient that is not an average turns up. The explicit version of what averaging *can* give is §30.
 
 ## 26. Formal m-cycle bounds: generalise the "two-rise" bound (proposed 2026-10-10)
+
+**Status (2026-12-22): parked.** Incremental records only; resume if the cycle track is revived. See the status board.
 
 **Background.** The audited repository (avenue 13, `notes/mcycles_102_audit.md`) gets past Hercher's bootstrap with
 two elementary ingredients:
@@ -1351,6 +1404,8 @@ Both are kernel-checked as certificates. It stops at m = 101 only for compute re
 the cycle track and certificate checking at scale (avenue 5's Lean machinery). Days.
 
 ## 27. Primitive-necklace heuristic for cycle counts (proposed 2026-10-10)
+
+**Status (2026-12-22): parked.** A model, not a theorem; resume with §11 if the cycle track is revived. See the status board.
 
 **Observation** (avenue 19, step 3). When g = gcd(n, k) > 1, 2^n − 3^k factors cyclotomically, and every periodic
 parity vector w^d has N(w^d) = N(w)·Φ_d. These vectors produce all the large divisibility anomalies, but never a new

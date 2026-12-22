@@ -4,8 +4,12 @@
 Projektet förbättrar den nedre gränsen π_a(x) ≥ x^γ för 3x+1-problemet (antalet n ≤ x vars bana når a, a ≢ 0 mod 3)
 med metoden i I. Krasikov & J. C. Lagarias, "Bounds for the 3x+1 problem using difference inequalities",
 Acta Arith. 109 (2003) 237–258, arXiv:math/0205002. Publicerat (refereegranskat) rekord: γ = 0,84 (k = 11).
-Vårt läge (2026-10-07): γ = 0,9203 certifierat vid k = 21. Se "Omvärld 2026" nedan – vi ligger före alla kända
-anspråk, men "rekord" betyder numera formellt verifierat (Lean).
+Läge (2026-12-22): λ_k certifierat tvåsidigt t.o.m. k = 22 (γ_22 ≈ 0,9251), Lean t.o.m. k = 20 (x^0,914 ≤ π_a(x)).
+För FAST a är alla x^γ-gränser (våra inräknade) överspelade av Mazurs formellt verifierade men orefereegranskade
+sats π_a(x) ≥ c_a·x (granskad, `notes/m2_audit.md`). Det som är vårt: likformighet i a, explicita konstanter,
+struktursatsen för L^NT_k och de likformiga preimage-gränserna. Läs först `notes/assessment_2026-10-10.md` och
+statustavlan i `AVENUES.md` (aktiva spår: 28, 30, 29, 24, 1 som testbädd); granskning 2026-12-22:
+https://claude.ai/artifact/Himru5BWdKCtv14xsFuAHr
 
 Metoden: för varje k finns linjärprogrammet L^NT_k(λ) med principalvariabler c_m, m ∈ [3^k] = {m mod 3^k : m ≡ 2 mod 3}
 (N = 3^(k−1) st), α = log2(3):
@@ -480,8 +484,9 @@ Samma program drivs av flera AI-assisterade Lean-projekt. Alla är orefereegrans
 - Yolcu–Aaronson–Heule, arXiv:2105.14697: Collatz ⇔ terminering av ett strängomskrivningssystem; matris-
   interpretationer via SAT bevisar bara försvagningar. Enda ekvivalenta omformuleringen där GPU/LP-kompetens
   överförs direkt; förväntat utfall negativt resultat, inte bevis.
-Slutsats: våra 0.9203 (k = 21) överträffar alla kända anspråk, och tre implementationer stämmer överens vid
-samma k. Men för att räknas måste resultatet formaliseras.
+Slutsats (2026-10-08): våra 0.9203 (k = 21) överträffade alla kända x^γ-anspråk, och tre implementationer stämmer
+överens vid samma k. INAKTUELLT sedan 2026-10-10: Mazurs positiva täthet (π_a(x) ≥ c_a·x) överspelar alla x^γ för fast a;
+kvar är likformigheten i a (se Bakgrund och AVENUES.md, "Strategic update").
 Rekognosering av Mazurs ramverk (2026-10-08, källa proofatlas.ai/sources/collatz-predecessor-090, commit 5f76a17):
 64 Lean-filer; certifikatet är 32-bitars vikter (516 560 652 byte = 4·N vid k = 18, dvs. samma storlek som vår
 float32-vektor) hex-kodade i 16 textchunkar ≤ 64 MiB inlästa med `include_str`, plus en extra "adaptive
@@ -535,6 +540,7 @@ på en stor maskin. Ingen Lean-verktygskedja är installerad här (`elan`/`lake`
    k ≤ 5. Troligen inget att hämta.
 
 ## Plan
+OBS (2026-12-22): planen nedan är historisk. Aktuell prioritering: statustavlan i `AVENUES.md`.
 Klart: 1–4 och 6 (2026-10-07); 5 klart t.o.m. k = 21 (taket på denna maskin); 7a litteratursökning, 7b oberoende
 LP, 8 adaptivt träd (negativt), skrivelse `RESULTS.md` och första mätningarna för 9 klara 2026-10-08.
 Kvar: 7c (kräver stor maskin eller samarbete), 9 (teori).
