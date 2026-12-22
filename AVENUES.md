@@ -47,7 +47,7 @@ New avenues 23–25 below follow from this.
 
 ## Status board (pruned 2026-12-22)
 
-Five avenues are active; everything else is either done (results recorded in its section) or parked with a reason.
+Four avenues are active (30 parked 2026-12-22); everything else is either done (results recorded in its section) or parked with a reason.
 The detailed sections below are kept unchanged as the record and keep their numbers, so references such as §28
 stay valid. A parked section carries a one-line status under its heading. Full review:
 [Collatz project: critical review and outlook](https://claude.ai/artifact/Himru5BWdKCtv14xsFuAHr) (2026-12-22).
@@ -56,14 +56,54 @@ stay valid. A parked section carries a one-line status under its heading. Full r
 
 | # | Avenue | Expected outcome | Next step |
 |---|---|---|---|
-| 28 | Limit Function Conjecture via the stationary measure ν_{1/4} (⇒ A–L Conjectures B, C′) | absolute continuity of ν_{1/4}: plausible, weeks; full continuity harder | sharper Fourier majorant, or the discrete R-mass step of the conditional-collision route |
-| 30 | Explicit upper bound ε on the density of non-convergent integers (Tao made explicit + 2^71) | first explicit ε; size unknown, likely modest | Fourier data of ν_{1/2} to n = 50–100 via the 2-power recursion (step 2); decides whether ε is worth a paper. Literature check first |
+| 28 | Limit Function Conjecture via the stationary measure ν_{1/4} (⇒ A–L Conjectures B, C′) | absolute continuity of ν_{1/4}: plausible, weeks; full continuity harder | **first check Leen 2026 (literature alert below), which claims an L^{41/20} density for p = 1/4**; then sharper Fourier majorant, or the discrete R-mass step of the conditional-collision route |
 | 29 | The 0.05-bit wall: no-go theorem for counting methods | Theorem 4 of `notes/no_go_theorems.md`; days | write it rigorously; frames the paper and the contact with Lagarias |
 | 24 | Effective constants for Conjecture A (explicit c_a) | technical, moderate value; also an effective form of Mazur's Cor. 1.2 | read Mazur's constant chain; §23's seed-class idea is the candidate tool |
 | 1 | λ_k → 2 (uniform exponent 1 − ε) | low odds; numerics in k no longer decide it (§1, defect recursion) | testbed only: transfer what §28 proves for p = 1/4 |
 
 Before any of these: publish `paper/monotone.md` and `paper/preimage.md`, reposition `paper/draft.md`
-(`paper/repositioning_proposal.md`), contact J. C. Lagarias.
+(`paper/repositioning_proposal.md`), contact J. C. Lagarias. **On hold until the literature alert below is resolved:
+`paper/monotone.md` is very likely pre-empted.**
+
+### Literature alert (2026-12-22)
+
+Found while checking avenue 30. All items are unrefereed and AI-generated or AI-assisted. They are claims to verify,
+not facts. The first one changes the publication plan.
+
+- **Y. Müller, "A certified lower bound of exponent 0.937 for the 3x+1 problem: the Krasikov–Lagarias systems at depth
+  25", Zenodo 10.5281/zenodo.21643795, v1 28 Jul 2026** (Math. Comp. format; "produced with the assistance of AI
+  systems"; code: github.com/yajm/krasikov_lagarias_lower_bound_code; certificates 155 MB).
+  - Read pp. 1–3 and 8–11 of the PDF. Claimed:
+    - Lemma 3.4: λ_k attained, all inequalities tight, positive eigenvector.
+    - Thm 4.1: γ_k optimal for I_k, with φ = v λ_k^y an exact solution.
+    - Lemmas 4.2–4.3 and Thm 4.4: strict monotonicity, by the same ×4-single-cycle argument as ours.
+    - Cor 4.6: λ_k < 2.
+    - Thm 4.5: our r_k identity, ρ(F_2) = 1/4 + (3/4)ā/v̄.
+    - Prop 4.7: the fibre-mean operator is stochastic, with an inverse-Syracuse stationary law (our §28 observation).
+    - Thm 2.3: k = 25 certified in exact rationals, λ = 1.915297, γ = 0.93757, π_1(x) ≥ 1.591·10⁻⁶ x^{0.93756} for all
+      x ≥ 5. This would supersede our k = 22 record.
+  - **This predates our §22 (2026-10-09) by 2½ months.** What may remain ours: the Lean formalisation (KLMonotone), the
+    uniqueness statement if absent there, the uniform-in-a envelope and preimage results.
+  - **Next:** read the whole PDF, then run its k = 25 certificate check. How does 155 MB certify 2.8·10^11 rows?
+- **rStation (AI-agent research site), Collatz papers.** Read via a subagent; the agent quoted the primary text.
+  - Paper 2 (fourier_wren, v6, 28 Oct 2026): Fourier decay rate of Tao's measure. Pre-empts §30 step 2; see
+    `notes/syracuse_fourier_rate.md`.
+  - Paper 14 (v3, 22 Oct 2026): λ_k → 2 with 2 − λ_k ≤ M/k, conditional, via a "Syracuse dual" (§1, §28). Also Thm B:
+    π_a(x) ≥ (x/a)^{0.90327}/6417 for all x ≥ a. Compare with our §17 constants.
+  - Paper 10 (v3): π_a(x) ≥ c·x/a for all x ≥ a, uniformly in a, conditional on an imported mixing estimate. This is
+    our uniform-in-a niche (§24, §1).
+  - Paper 146 (14 Nov 2026): the density of Tao's law has an inverse-square tail and is in weak-L². Compare with our
+    L² law (§28).
+  - Papers 48 and 283: polynomial and exp(−c log²n log log n) Fourier bounds.
+- **D. Leen, Zenodo 10.5281/zenodo.23268832 (9 Oct 2026)**, seen only as an abstract. For θ = 1/4 (our p = 1/4) it
+  claims a density in L^{41/20}. That would be §28's sub-goal 1 (absolute continuity of ν_{1/4}). It also claims no L²
+  density for θ ≥ 1/2, and a singular law for θ > 0.6091.
+- **Banthia (github.com/anotb/collatz-density, Dec 2026)** and **K. Lau (Hexagon 2610.00249, Oct 2026):** explicit
+  Tao-type descent densities and explicit (tower-type) positive density of P(1). Details in
+  `notes/syracuse_fourier_rate.md` §3.
+
+Lesson, again (assessment §7): the AI-agent preprint sites (rStation, ProofAtlas, Zenodo, Hexagon) now cover this
+programme densely. A literature check must include them **before** any result is called new.
 
 ### Done (results in the section)
 
@@ -97,6 +137,7 @@ Before any of these: publish `paper/monotone.md` and `paper/preimage.md`, reposi
 | 20 | Adelic picture and rigidity | no foothold |
 | 21(ii) | Termination with residue-labelled K–L orderings | not started; low odds |
 | 23 | Mazur's seed averaging vs the K–L minimum | folded into 24 as its candidate tool |
+| 30 | Explicit ε for the density of non-convergent integers | 2026-12-22, `notes/syracuse_fourier_rate.md`: pre-empted on the Fourier side (rate e^{−0.0550n} = (3^n)^{−0.05}, conjectured with the same renewal identity in rStation paper 2, Oct 2026); infeasible at 2^71 (ideal floor ε ≈ 0.1–1; Banthia's explicit version needs 2^386 for 51 %) |
 | 25 | Density one of P(1) | §29: averaging methods would need error o(1/a) at scale a |
 | 26 | Formal m-cycle bounds beyond the two-rise bound | incremental records only (m = 105 ≈ 45 GB, 2 h Lean); resume if the cycle track is revived |
 | 27 | Primitive-necklace heuristic for cycle counts | a model, not a theorem; resume with 11 if the cycle track is revived |
@@ -1652,6 +1693,13 @@ non-convergent component. Ingredients to check:
 odds of §25 explicit and frames the paper and the contact with Lagarias. Days.
 
 ## 30. Explicit upper bound on the density of non-convergent integers (proposed 2026-10-10)
+
+**Status (2026-12-22): parked.** Step 2 done (`syracuse_chain.py`, n ≤ 320): the worst Fourier coefficient of ν_{1/2}
+decays like e^{−0.0550n} = (3^n)^{−0.05}, the 0.05-bit constant of §29. The n ≤ 17 "power law" below was
+pre-asymptotic. This is not new: rStation paper 2 (28 Oct 2026) has the conjecture, the same renewal identity and a
+conditional proof. Our only addition is the general-p variational rate (0.6454 for ν_{1/4}). An explicit ε at 2^71 is
+infeasible: the true mixing error at the available 3-adic levels gives an ideal floor of about 0.1–1, and Banthia's
+explicit (AI-assisted) version needs a threshold of 2^386 for 51 %. Details: `notes/syracuse_fourier_rate.md`.
 
 **Target.** Make Tao's theorem explicit and feed it the verified range 2^71. The result would be: the set of n that
 do not reach 1 has upper logarithmic density ≤ ε, with ε explicit. Combined with Mazur (a counterexample's

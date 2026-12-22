@@ -8,8 +8,12 @@ Läge (2026-12-22): λ_k certifierat tvåsidigt t.o.m. k = 22 (γ_22 ≈ 0,9251)
 För FAST a är alla x^γ-gränser (våra inräknade) överspelade av Mazurs formellt verifierade men orefereegranskade
 sats π_a(x) ≥ c_a·x (granskad, `notes/m2_audit.md`). Det som är vårt: likformighet i a, explicita konstanter,
 struktursatsen för L^NT_k och de likformiga preimage-gränserna. Läs först `notes/assessment_2026-10-10.md` och
-statustavlan i `AVENUES.md` (aktiva spår: 28, 30, 29, 24, 1 som testbädd); granskning 2026-12-22:
+statustavlan i `AVENUES.md` (aktiva spår: 28, 29, 24, 1 som testbädd; 30 parkerat 2026-12-22); granskning 2026-12-22:
 https://claude.ai/artifact/Himru5BWdKCtv14xsFuAHr
+LITTERATURLARM 2026-12-22 (AVENUES.md, "Literature alert"): Y. Müller, Zenodo 10.5281/zenodo.21643795 (28 jul 2026,
+AI-assisterad, orefereegranskad) hävdar hela struktursatsen (λ_k nås, tight, γ_k optimal, λ_k < λ_{k+1}, λ_k < 2),
+r_k-identiteten och k = 25 (γ = 0.93757) – före vår §22. Publicera inte `paper/monotone.md` innan den är granskad.
+AI-agentsajterna (rStation, ProofAtlas, Zenodo, Hexagon) måste ingå i varje litteraturkontroll.
 
 Metoden: för varje k finns linjärprogrammet L^NT_k(λ) med principalvariabler c_m, m ∈ [3^k] = {m mod 3^k : m ≡ 2 mod 3}
 (N = 3^(k−1) st), α = log2(3):
@@ -214,6 +218,11 @@ K19CoefficientBridge (regex \b901\b träffar inte inuti identifierare) – rätt
   mått): INTE exponentiell för n ≤ 17 – kvoten stiger 0.66 → 0.87–0.89, lokal potens n^{−2.1} stabil för n = 12–17
   (Tao ger O_A(n^{−A}), exponenten måste växa senare); maximeraren alltid ±2^L, 2^L/3^n ≈ 1/64–1/24. n = 17: 15 s,
   23 GB. Se AVENUES §30 (explicit ε för täthet av icke-konvergenta tal) och §29 (0.05-bitarsväggen).
+- `syracuse_chain.py validate|scan` (spår 30 steg 2, 2026-12-22): exakt ν̂_n(2^L) via DP över s (fas beror bara på
+  s_i, svans P(Bin(S,p) < n) ≤ 1e-16), n ≤ 320 på minuter; = global max för n ≤ 16 (FFT) och n = 26 (Banthia).
+  ν_{1/2}: M_n ~ n^{−1.3} e^{−0.0550n} = (3^n)^{−0.05} (0.05-bitarskonstanten); ν_{1/4}: 0.645/nivå (variationsformel via
+  förnyelseidentiteten). INTE NYTT för p = 1/2 (rStation paper 2, okt 2026). → `syracuse_chain.json`,
+  `notes/syracuse_fourier_rate.md` (även varför explicit ε vid 2^71 är omöjligt).
 - `cond_collision.py`, `cond_collision_mlx.py`, `notes/conditional_collision.md` (spår 28 steg 7, 2026-10-10 natt):
   NY VÄG utan kancellation. Betinga på blocksummor (ℓ gap/block) ⇒ μ_C faltning av oberoende block, Jensen
   ‖ν_m‖² ≤ Γ_m = E_C[3^m coll] (positivt). Exakt: R-massan i reell koordinat följer en cirkeloperator 𝓛 med Lebesgue
